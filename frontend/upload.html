@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload EEG Data - Seizure Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📤 Upload EEG Data</h1>
+            <nav>
+                <a href="index.html" class="nav-link">← Back to Home</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-card">
+                    <h2>Upload CSV File</h2>
+                    <p>Select your EEG data file in CSV format. The file should contain 178 features (columns X1 to X178).</p>
+                    
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="file-input-container">
+                            <input type="file" id="csvFile" accept=".csv" required class="file-input">
+                            <label for="csvFile" class="file-label">
+                                <span class="file-icon">📁</span>
+                                Choose CSV File
+                            </label>
+                            <span id="fileName" class="file-name">No file chosen</span>
+                        </div>
+
+                        <div class="requirements">
+                            <h4>File Requirements:</h4>
+                            <ul>
+                                <li>CSV format with header row</li>
+                                <li>178 feature columns (X1 to X178)</li>
+                                <li>No target column (y) needed</li>
+                                <li>Maximum file size: 10MB</li>
+                            </ul>
+                        </div>
+
+                        <button type="submit" class="submit-button" id="submitBtn">
+                            <span id="submitText">Analyze EEG Data</span>
+                            <div id="loadingSpinner" class="loading-spinner" style="display: none;"></div>
+                        </button>
+                    </form>
+
+                    <div id="errorMessage" class="error-message" style="display: none;"></div>
+                </div>
+
+                <div class="sample-section">
+                    <h3>Sample Data Format</h3>
+                    <div class="sample-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>X1</th>
+                                    <th>X2</th>
+                                    <th>X3</th>
+                                    <th>...</th>
+                                    <th>X178</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>135.0</td>
+                                    <td>190.0</td>
+                                    <td>229.0</td>
+                                    <td>...</td>
+                                    <td>4.0</td>
+                                </tr>
+                                <tr>
+                                    <td>386.0</td>
+                                    <td>382.0</td>
+                                    <td>356.0</td>
+                                    <td>...</td>
+                                    <td>1.0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

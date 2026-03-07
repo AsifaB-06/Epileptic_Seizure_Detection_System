@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Seizure Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Analysis Results</h1>
+            <nav>
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="upload.html" class="nav-link">📤 Upload New File</a>
+            </nav>
+        </header>
+
+        <main>
+            <div id="resultsContainer">
+                <!-- Results will be dynamically inserted here -->
+                <div class="loading-results">
+                    <div class="spinner"></div>
+                    <p>Processing your EEG data...</p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button onclick="downloadReport()" class="action-button" id="downloadBtn" style="display: none;">
+                    📥 Download Full Report
+                </button>
+                <button onclick="analyzeAnother()" class="action-button secondary">
+                    🔄 Analyze Another File
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
