@@ -63,46 +63,56 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+
 function uploadFile(file) {
     const formData = new FormData();
     formData.append('file', file);
 
-    fetch('/api/predict', {
+    // Render backend URL
+    const API_BASE_URL =
+        'https://epileptic-seizure-detection-system.onrender.com';
+
+    fetch(`${API_BASE_URL}/api/predict`, {
         method: 'POST',
         body: formData,
         headers: {
             'Accept': 'application/json'
         }
     })
-    .then(response => {
-        // Always read text first to handle both JSON and HTML responses
-        return response.text().then(text => {
-            return { status: response.status, ok: response.ok, text: text };
-        });
-    })
-    .then(({ status, ok, text }) => {
+    .then(async response => {
+        const responseText = await response.text();
+        let data;
+
         try {
-            const data = JSON.parse(text);
-            if (!ok) {
-                throw new Error(data.error || `Server error (${status})`);
-            }
-            return data;
-        } catch (e) {
-            if (ok) {
-                throw new Error('Invalid response format from server');
-            } else {
-                throw new Error(`Server error (${status}): ${text.substring(0, 100)}`);
-            }
+            data = responseText ? JSON.parse(responseText) : {};
+        } catch (error) {
+            throw new Error(
+                `Invalid backend response (HTTP ${response.status}): ` +
+                responseText.substring(0, 160)
+            );
         }
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || `Server error (${response.status})`
+            );
+        }
+
+        return data;
     })
     .then(data => {
-        // Store results and navigate to results page
-        localStorage.setItem('predictionResults', JSON.stringify(data));
+        localStorage.setItem(
+            'predictionResults',
+            JSON.stringify(data)
+        );
+
         window.location.href = 'result.html';
     })
     .catch(error => {
-        console.error('Error:', error);
+        console.error('Upload error:', error);
+
         showError('Error uploading file: ' + error.message);
+
         resetUploadButton();
     });
 }
