@@ -26,7 +26,16 @@ app = Flask(
     static_url_path=""
 )
 
-CORS(app)
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "https://epilepticseizuredetectionsystem-fro.vercel.app"
+            ]
+        }
+    }
+)
 
 ALLOWED_EXTENSIONS = {"csv"}
 MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
